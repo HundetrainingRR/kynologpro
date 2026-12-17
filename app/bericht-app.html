@@ -1,0 +1,940 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="robots" content="noindex, nofollow">
+    <!-- Installierbare App (PWA) -->
+    <link rel="manifest" href="bericht.webmanifest">
+    <meta name="theme-color" content="#ffffff">
+    <link rel="icon" type="image/svg+xml" href="assets/app/kynologpro-favicon.svg">
+    <link rel="icon" type="image/png" sizes="32x32" href="assets/app/kynologpro-favicon-32.png">
+    <link rel="apple-touch-icon" href="assets/app/kynologpro-apple-touch-icon.png">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-title" content="KynoLogPro">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <title>Bericht erstellen – KynoLogPro</title>
+
+    <!-- Falls dein Homepage-Projekt Bootstrap lokal enthält, hier den lokalen Pfad eintragen -->
+    <link href="assets/bootstrap/css/bootstrap-5.3.3.min.css" rel="stylesheet">
+
+    <style>
+        /* Gleiche Variablen wie auf der Login-Seite: Änderungen an beiden Stellen vornehmen */
+        :root {
+            --farbe-text: #1a1a1a;
+            --farbe-hintergrund: #ffffff;
+            --farbe-flaeche: #f5f5f3;
+            --farbe-akzent: #1a1a1a;
+            --farbe-akzent-hover: #3a3a3a;
+            --farbe-linie: #d4d4d0;
+            --farbe-fehler: #a4262c;
+            --farbe-erfolg: #2f6b3f;
+            --farbe-aufnahme: #c62828;
+            --schrift: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+        }
+
+        html, body { height: 100%; }
+
+        body {
+            margin: 0;
+            font-family: var(--schrift);
+            color: var(--farbe-text);
+            background: var(--farbe-hintergrund);
+            display: flex;
+            flex-direction: column;
+        }
+
+        header.leiste {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 1rem;
+            padding: 0.9rem 1.25rem;
+            border-bottom: 1px solid var(--farbe-linie);
+        }
+
+        header.leiste img { height: 2.25rem; width: auto; max-width: 55%; object-fit: contain; object-position: left center; }
+        header.leiste .nutzer { font-size: 0.9rem; color: #5c5c58; text-align: right; }
+
+        main {
+            flex: 1;
+            width: 100%;
+            max-width: 34rem;
+            margin: 0 auto;
+            padding: 2.5rem 1.25rem;
+        }
+
+        h1 { font-size: 1.75rem; font-weight: 600; margin-bottom: 0.5rem; }
+        p.einleitung { color: #5c5c58; line-height: 1.5; margin-bottom: 2rem; }
+
+        label { font-size: 0.9rem; font-weight: 500; margin-bottom: 0.35rem; }
+
+        .form-control {
+            border: 1px solid var(--farbe-linie);
+            border-radius: 0.25rem;
+            background: var(--farbe-flaeche);
+            padding: 0.7rem 0.85rem;
+        }
+
+        .form-control:focus {
+            background: var(--farbe-hintergrund);
+            border-color: var(--farbe-akzent);
+            box-shadow: 0 0 0 0.2rem rgba(26, 26, 26, 0.15);
+        }
+
+        .hinweis { font-size: 0.85rem; color: #5c5c58; margin-top: 0.5rem; }
+
+        .btn-haupt, .btn-download {
+            display: block;
+            width: 100%;
+            padding: 0.75rem 1rem;
+            border: 1px solid var(--farbe-akzent);
+            border-radius: 0.25rem;
+            background: var(--farbe-akzent);
+            color: #fff;
+            font-weight: 600;
+            text-align: center;
+            text-decoration: none;
+            margin-top: 1.25rem;
+        }
+
+        .btn-haupt:hover:not(:disabled), .btn-download:hover { background: var(--farbe-akzent-hover); color: #fff; }
+        .btn-haupt:focus-visible, .btn-download:focus-visible,
+        .link-schlicht:focus-visible { outline: 3px solid rgba(26, 26, 26, 0.35); outline-offset: 2px; }
+        .btn-haupt:disabled { opacity: 0.6; cursor: wait; }
+
+        .btn-zweit {
+            background: var(--farbe-hintergrund);
+            color: var(--farbe-akzent);
+        }
+
+        .btn-zweit:hover:not(:disabled) { background: var(--farbe-flaeche); color: var(--farbe-akzent); }
+
+        .link-schlicht {
+            background: none;
+            border: 0;
+            padding: 0;
+            color: var(--farbe-text);
+            text-decoration: underline;
+            text-underline-offset: 0.2em;
+            font-size: 0.9rem;
+            cursor: pointer;
+        }
+
+        .link-mitte { display: block; margin: 1.5rem auto 0; }
+
+        /* --- Aufnahme --- */
+        .btn-aufnahme {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.75rem;
+            width: 100%;
+            padding: 1.35rem 1rem;
+            border: 1px solid var(--farbe-akzent);
+            border-radius: 0.25rem;
+            background: var(--farbe-akzent);
+            color: #fff;
+            font-size: 1.15rem;
+            font-weight: 600;
+        }
+
+        .btn-aufnahme:hover:not(:disabled) { background: var(--farbe-akzent-hover); }
+        .btn-aufnahme:focus-visible { outline: 3px solid rgba(26, 26, 26, 0.35); outline-offset: 2px; }
+        .btn-aufnahme:disabled { opacity: 0.6; cursor: wait; }
+
+        .punkt {
+            width: 0.9rem;
+            height: 0.9rem;
+            border-radius: 50%;
+            background: var(--farbe-aufnahme);
+            flex: none;
+        }
+
+        .aufnahme-anzeige {
+            text-align: center;
+            padding: 1.5rem 0 0.5rem;
+        }
+
+        .aufnahme-status {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-weight: 500;
+        }
+
+        .aufnahme-status.laeuft .punkt { animation: pulsieren 1.4s ease-in-out infinite; }
+        .aufnahme-status.pausiert .punkt { background: #8a8a85; }
+
+        @keyframes pulsieren { 50% { opacity: 0.25; } }
+
+        @media (prefers-reduced-motion: reduce) {
+            .aufnahme-status.laeuft .punkt { animation: none; }
+        }
+
+        .uhr {
+            font-size: 3.25rem;
+            font-weight: 600;
+            font-variant-numeric: tabular-nums;
+            letter-spacing: 0.02em;
+            margin: 0.25rem 0;
+        }
+
+        .warnhinweis {
+            border-left: 3px solid var(--farbe-fehler);
+            background: var(--farbe-flaeche);
+            padding: 0.6rem 0.85rem;
+            font-size: 0.9rem;
+            margin-top: 1rem;
+            text-align: left;
+        }
+
+        .kasten {
+            border: 1px solid var(--farbe-linie);
+            border-radius: 0.25rem;
+            padding: 1.1rem 1.1rem 1.25rem;
+        }
+
+        .kasten h2 { font-size: 1.15rem; font-weight: 600; margin-bottom: 0.35rem; }
+        .kasten p { margin-bottom: 0; line-height: 1.5; }
+
+        #upload-bereich { margin-top: 1.5rem; }
+
+        .installieren { margin-top: 2.5rem; background: var(--farbe-flaeche); border: 0; }
+
+        #meldung { min-height: 1.5rem; margin-top: 1.25rem; font-size: 0.95rem; }
+        #meldung.fehler { color: var(--farbe-fehler); }
+
+        .laufend { display: flex; align-items: center; gap: 0.75rem; }
+        .laufend .spinner-border { width: 1.25rem; height: 1.25rem; border-width: 0.15em; }
+
+        #ergebnis h2 { font-size: 1.25rem; font-weight: 600; margin-bottom: 0.25rem; }
+        #ergebnis .gruen { color: var(--farbe-erfolg); }
+
+        [hidden] { display: none !important; }
+
+        footer { padding: 1.25rem; text-align: center; font-size: 0.85rem; }
+        footer a { color: #5c5c58; margin: 0 0.6rem; }
+    </style>
+</head>
+<body>
+
+<header class="leiste">
+    <img src="assets/app/kynologpro-logo-horizontal.svg"
+         alt="KynoLogPro">
+    <div class="nutzer">
+        <div id="nutzer-email"></div>
+        <button type="button" class="link-schlicht" id="abmelden">Abmelden</button>
+    </div>
+</header>
+
+<main>
+    <h1>Bericht erstellen</h1>
+    <p class="einleitung">
+        Sprich deine Memo direkt ein. Du bekommst den Trainerbericht und die Kundenzusammenfassung als Word-Dokumente.
+    </p>
+
+    <!-- Start: Aufnahme oder Upload -->
+    <section id="eingabe">
+        <button type="button" class="btn-aufnahme" id="aufnahme-start">
+            <span class="punkt" aria-hidden="true"></span>
+            Aufnahme starten
+        </button>
+        <p class="hinweis text-center">Nenne zu Beginn Datum, Hundename, Halter/in und Trainingsart. Höchstens 12 Minuten.</p>
+
+        <button type="button" class="link-schlicht link-mitte" id="upload-zeigen"
+                aria-expanded="false" aria-controls="upload-bereich">Vorhandene Aufnahme hochladen</button>
+
+        <div id="upload-bereich" hidden>
+            <form id="upload-formular" novalidate>
+                <label for="aufnahme" class="form-label">Sprachmemo</label>
+                <input type="file" class="form-control" id="aufnahme" name="aufnahme"
+                       accept=".m4a,.mp3,.mp4,.wav,.ogg,.webm,.flac,.mpeg,.mpga,audio/*">
+                <p class="hinweis">Erlaubt sind m4a, mp3, mp4, wav, ogg, webm und flac bis 25 MB.</p>
+
+                <button type="submit" class="btn-haupt btn-zweit" id="start">Bericht aus Datei erstellen</button>
+            </form>
+        </div>
+
+        <!-- Hinweis: als App auf den Startbildschirm legen (wird nur im Browser gezeigt) -->
+        <div class="kasten installieren" id="installieren" hidden>
+            <h2>Als App auf den Startbildschirm</h2>
+            <p id="installieren-android" hidden>Dann startest du die Aufnahme künftig mit einem Fingertipp.</p>
+            <p id="installieren-ios" hidden>
+                Tippe in Safari unten auf <strong>Teilen</strong>
+                <span aria-hidden="true">(□↑)</span> und dann auf <strong>Zum Home-Bildschirm</strong>.
+                Öffne danach die App über das neue Symbol und melde dich dort einmal an.
+            </p>
+            <button type="button" class="btn-haupt" id="installieren-knopf" hidden>App installieren</button>
+            <button type="button" class="link-schlicht link-mitte" id="installieren-weg">Nicht mehr anzeigen</button>
+        </div>
+    </section>
+
+    <!-- Während der Aufnahme -->
+    <section id="aufnahme-laeuft" hidden>
+        <div class="aufnahme-anzeige">
+            <div class="aufnahme-status laeuft" id="aufnahme-status" role="status" aria-live="polite">
+                <span class="punkt" aria-hidden="true"></span>
+                <span id="aufnahme-status-text">Aufnahme läuft</span>
+            </div>
+            <div class="uhr" id="uhr" aria-label="Aufnahmedauer">00:00</div>
+            <div class="hinweis" id="restzeit"></div>
+        </div>
+
+        <div class="warnhinweis" id="hinweis-sperre" hidden>
+            Dein Handy lässt den Bildschirm hier nicht automatisch an. Bitte tippe ab und zu auf den Bildschirm,
+            damit er nicht ausgeht – sonst pausiert die Aufnahme.
+        </div>
+
+        <button type="button" class="btn-haupt" id="aufnahme-fertig">Fertig – Bericht erstellen</button>
+        <button type="button" class="btn-haupt btn-zweit" id="aufnahme-pause">Pause</button>
+        <button type="button" class="link-schlicht link-mitte" id="aufnahme-verwerfen">Aufnahme verwerfen</button>
+    </section>
+
+    <!-- Aufnahme nicht gesendet: nach Fehler oder nach Unterbrechung -->
+    <section id="nachsenden" hidden>
+        <div class="kasten">
+            <h2 id="nachsenden-titel">Deine Aufnahme ist gesichert</h2>
+            <p id="nachsenden-text"></p>
+        </div>
+        <button type="button" class="btn-haupt" id="nachsenden-senden">Jetzt senden</button>
+        <button type="button" class="btn-haupt btn-zweit" id="nachsenden-speichern">Aufnahme auf dem Gerät speichern</button>
+        <button type="button" class="link-schlicht link-mitte" id="nachsenden-verwerfen">Aufnahme verwerfen</button>
+    </section>
+
+    <section id="laeuft" hidden>
+        <div class="laufend" role="status">
+            <div class="spinner-border" aria-hidden="true"></div>
+            <span>Deine Aufnahme wird verarbeitet. Das dauert etwa eine halbe Minute.</span>
+        </div>
+    </section>
+
+    <section id="ergebnis" hidden>
+        <h2><span class="gruen">Fertig.</span> Deine Dokumente</h2>
+        <div id="downloads"></div>
+        <button type="button" class="btn-haupt btn-zweit" id="neu">Neue Aufnahme</button>
+    </section>
+
+    <div id="meldung" role="alert" aria-live="polite"></div>
+</main>
+
+<footer>
+    <a href="Impressum.html">Impressum</a>
+</footer>
+
+<script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+    import { getAuth, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+
+    /* --- Dieselben Firebase-Werte wie in bericht-login.html --- */
+    const firebaseConfig = {
+        apiKey: "AIzaSyDAzyf9nsuR-9o_Ru-YbpaTHKMPQrMm9uE",
+        authDomain: "trainerbericht.firebaseapp.com",
+        projectId: "trainerbericht",
+        appId: "1:385161830028:web:5396425581c89d0f98e5a9"
+    };
+
+    /* --- Adresse des Backends: lokal zum Testen, sonst Cloud Run --- */
+    const API_URL = location.hostname === "localhost"
+        ? "http://localhost:8000"
+        : "https://trainerbericht-api-385161830028.europe-west3.run.app";
+
+    const LOGIN_SEITE = "bericht-login.html";
+    const MAX_BYTES = 25 * 1024 * 1024;
+    const MAX_AUFNAHME_MS = 12 * 60 * 1000;      /* automatische Grenze */
+    const WARNUNG_AB_MS = 11 * 60 * 1000;        /* ab hier Hinweis "noch 1 Minute" */
+    const TEIL_INTERVALL_MS = 5000;               /* alle 5 Sekunden zwischenspeichern */
+    const DOCX_TYP = "application/vnd.openxmlformats-officedocument.wordprocessingml.document";
+    const BESCHRIFTUNG = {
+        trainerbericht: "Trainerbericht herunterladen",
+        kundenzusammenfassung: "Kundenzusammenfassung herunterladen"
+    };
+
+    const auth = getAuth(initializeApp(firebaseConfig));
+
+    const el = (id) => document.getElementById(id);
+    const abschnitte = {
+        eingabe: el("eingabe"),
+        aufnahme: el("aufnahme-laeuft"),
+        nachsenden: el("nachsenden"),
+        laeuft: el("laeuft"),
+        ergebnis: el("ergebnis")
+    };
+    const meldung = el("meldung");
+    let aktuelleLinks = [];
+
+    function zeige(name) {
+        for (const [schluessel, element] of Object.entries(abschnitte)) {
+            element.hidden = schluessel !== name;
+        }
+    }
+
+    function zeigeFehler(text) {
+        meldung.textContent = text;
+        meldung.className = text ? "fehler" : "";
+    }
+
+    function fehlertextVon(fehler) {
+        return fehler instanceof TypeError
+            ? "Keine Verbindung zum Server. Prüfe dein Netz und versuche es erneut."
+            : fehler.message;
+    }
+
+    /* Zeitstempel in Ortszeit des Geräts, ohne Doppelpunkte (Windows erlaubt keine) */
+    function zeitstempel(datum = new Date()) {
+        const p = (n) => String(n).padStart(2, "0");
+        return `${datum.getFullYear()}-${p(datum.getMonth() + 1)}-${p(datum.getDate())}_` +
+               `${p(datum.getHours())}-${p(datum.getMinutes())}-${p(datum.getSeconds())}`;
+    }
+
+    /* Dateiname vom Backend + Datum und Uhrzeit des Downloads */
+    function nameMitZeit(name) {
+        const basis = (name || "Bericht").replace(/\.docx$/i, "");
+        return `${basis}_${zeitstempel()}.docx`;
+    }
+
+    function dauerText(ms) {
+        const sek = Math.floor(ms / 1000);
+        return `${String(Math.floor(sek / 60)).padStart(2, "0")}:${String(sek % 60).padStart(2, "0")}`;
+    }
+
+    function base64ZuBlob(base64, typ) {
+        const binaer = atob(base64);
+        const bytes = new Uint8Array(binaer.length);
+        for (let i = 0; i < binaer.length; i++) bytes[i] = binaer.charCodeAt(i);
+        return new Blob([bytes], { type: typ });
+    }
+
+    function aufraeumen() {
+        aktuelleLinks.forEach((url) => URL.revokeObjectURL(url));
+        aktuelleLinks = [];
+        el("downloads").replaceChildren();
+    }
+
+    function zeigeDownloads(dateien) {
+        aufraeumen();
+        for (const datei of dateien) {
+            const url = URL.createObjectURL(base64ZuBlob(datei.inhalt, DOCX_TYP));
+            aktuelleLinks.push(url);
+            const link = document.createElement("a");
+            link.className = "btn-download";
+            link.href = url;
+            link.download = nameMitZeit(datei.name);
+            /* Zeitstempel erst beim Klick setzen = echte Download-Zeit */
+            link.addEventListener("click", () => {
+                link.download = nameMitZeit(datei.name);
+            });
+            link.textContent = BESCHRIFTUNG[datei.art] || datei.name;
+            el("downloads").appendChild(link);
+        }
+        zeige("ergebnis");
+    }
+
+    /* Zweimal tippen statt Bestätigungsdialog: erst "Wirklich verwerfen?", dann ausführen */
+    function zweiStufen(knopf, aktion) {
+        const ursprung = knopf.textContent;
+        let scharf = false;
+        let zeitgeber = null;
+        knopf.addEventListener("click", () => {
+            if (!scharf) {
+                scharf = true;
+                knopf.textContent = "Wirklich verwerfen? Nochmal tippen";
+                zeitgeber = setTimeout(() => { scharf = false; knopf.textContent = ursprung; }, 4000);
+                return;
+            }
+            clearTimeout(zeitgeber);
+            scharf = false;
+            knopf.textContent = ursprung;
+            aktion();
+        });
+    }
+
+    /* ============================================================
+       Zwischenspeicher auf dem Gerät (IndexedDB)
+       Die Aufnahme wird alle 5 Sekunden gesichert und erst nach
+       erfolgreichem Senden gelöscht.
+       ============================================================ */
+    let dbVersprechen = null;
+
+    function db() {
+        if (!dbVersprechen) {
+            dbVersprechen = new Promise((ok) => {
+                try {
+                    const anfrage = indexedDB.open("trainerbericht", 1);
+                    anfrage.onupgradeneeded = () => {
+                        anfrage.result.createObjectStore("teile", { autoIncrement: true });
+                        anfrage.result.createObjectStore("info");
+                    };
+                    anfrage.onsuccess = () => ok(anfrage.result);
+                    anfrage.onerror = () => ok(null);   /* z. B. privater Modus: dann ohne Sicherung */
+                } catch (_) {
+                    ok(null);
+                }
+            });
+        }
+        return dbVersprechen;
+    }
+
+    async function dbAktion(speicher, modus, arbeit) {
+        const datenbank = await db();
+        if (!datenbank) return undefined;
+        return new Promise((ok, nok) => {
+            const t = datenbank.transaction(speicher, modus);
+            const anfrage = arbeit(t.objectStore(speicher));
+            t.oncomplete = () => ok(anfrage ? anfrage.result : undefined);
+            t.onerror = () => nok(t.error);
+            t.onabort = () => nok(t.error);
+        });
+    }
+
+    const sichereTeil = (blob) => dbAktion("teile", "readwrite", (s) => s.add(blob));
+    const sichereInfo = (info) => dbAktion("info", "readwrite", (s) => s.put(info, "aufnahme"));
+    const ladeInfo = () => dbAktion("info", "readonly", (s) => s.get("aufnahme"));
+    const ladeTeile = () => dbAktion("teile", "readonly", (s) => s.getAll());
+
+    async function loescheGesicherteAufnahme() {
+        try {
+            await dbAktion("teile", "readwrite", (s) => s.clear());
+            await dbAktion("info", "readwrite", (s) => s.clear());
+        } catch (_) { /* nicht kritisch */ }
+    }
+
+    /* ============================================================
+       Aufnahme
+       ============================================================ */
+    let rekorder = null;
+    let strom = null;
+    let teile = [];
+    let formatTyp = "";
+    let aufnahmeBeginn = 0;
+    let bisherigeDauer = 0;       /* Dauer ohne Pausen, bis zum letzten Start/Weiter */
+    let letzterStart = 0;
+    let uhrZeitgeber = null;
+    let bildschirmSperre = null;
+    let offeneAufnahme = null;    /* { blob, typ, beginn, dauer } wenn noch nicht gesendet */
+
+    function waehleFormat() {
+        if (!window.MediaRecorder || !navigator.mediaDevices?.getUserMedia) return null;
+        const kandidaten = ["audio/webm;codecs=opus", "audio/webm", "audio/mp4", "audio/ogg;codecs=opus"];
+        for (const typ of kandidaten) {
+            if (MediaRecorder.isTypeSupported(typ)) return typ;
+        }
+        return "";   /* Browser-Standard verwenden */
+    }
+
+    function endungFuer(typ) {
+        if (typ.includes("webm")) return ".webm";
+        if (typ.includes("mp4") || typ.includes("aac")) return ".mp4";
+        if (typ.includes("ogg")) return ".ogg";
+        return ".webm";
+    }
+
+    function aktuelleDauer() {
+        const laeuftGerade = rekorder && rekorder.state === "recording";
+        return bisherigeDauer + (laeuftGerade ? performance.now() - letzterStart : 0);
+    }
+
+    async function halteBildschirmAn() {
+        if (!("wakeLock" in navigator)) {
+            el("hinweis-sperre").hidden = false;
+            return;
+        }
+        if (bildschirmSperre) return;
+        try {
+            bildschirmSperre = await navigator.wakeLock.request("screen");
+            bildschirmSperre.addEventListener("release", () => { bildschirmSperre = null; });
+            el("hinweis-sperre").hidden = true;
+        } catch (_) {
+            el("hinweis-sperre").hidden = false;
+        }
+    }
+
+    function gibBildschirmFrei() {
+        if (bildschirmSperre) bildschirmSperre.release().catch(() => {});
+        bildschirmSperre = null;
+    }
+
+    function setzeStatus(zustand, text) {
+        const status = el("aufnahme-status");
+        status.className = `aufnahme-status ${zustand}`;
+        el("aufnahme-status-text").textContent = text;
+        el("aufnahme-pause").textContent = zustand === "pausiert" ? "Weiter aufnehmen" : "Pause";
+    }
+
+    function aktualisiereUhr() {
+        const dauer = aktuelleDauer();
+        el("uhr").textContent = dauerText(dauer);
+        el("restzeit").textContent = dauer >= WARNUNG_AB_MS
+            ? `Noch ${dauerText(Math.max(0, MAX_AUFNAHME_MS - dauer))} – danach wird automatisch gesendet.`
+            : "";
+        if (dauer >= MAX_AUFNAHME_MS) aufnahmeFertig();
+    }
+
+    async function aufnahmeStarten() {
+        zeigeFehler("");
+        const format = waehleFormat();
+        if (format === null) {
+            zeigeFehler("Dieser Browser kann nicht aufnehmen. Bitte nutze „Vorhandene Aufnahme hochladen“.");
+            return;
+        }
+
+        const knopf = el("aufnahme-start");
+        knopf.disabled = true;
+        try {
+            strom = await navigator.mediaDevices.getUserMedia({
+                audio: { channelCount: 1, echoCancellation: true, noiseSuppression: true, autoGainControl: true }
+            });
+        } catch (fehler) {
+            knopf.disabled = false;
+            zeigeFehler(fehler.name === "NotAllowedError"
+                ? "Kein Zugriff aufs Mikrofon. Bitte erlaube den Mikrofonzugriff für diese Seite in den Einstellungen und versuche es erneut."
+                : "Das Mikrofon konnte nicht gestartet werden. Ist es gerade von einer anderen App belegt?");
+            return;
+        }
+        knopf.disabled = false;
+
+        await loescheGesicherteAufnahme();
+        teile = [];
+        bisherigeDauer = 0;
+        aufnahmeBeginn = Date.now();
+
+        const optionen = { audioBitsPerSecond: 48000 };
+        if (format) optionen.mimeType = format;
+        try {
+            rekorder = new MediaRecorder(strom, optionen);
+        } catch (_) {
+            rekorder = new MediaRecorder(strom);
+        }
+
+        rekorder.addEventListener("dataavailable", (e) => {
+            if (!e.data || e.data.size === 0) return;
+            teile.push(e.data);
+            sichereTeil(e.data).catch(() => {});
+            sichereInfo({ typ: formatTyp, beginn: aufnahmeBeginn, dauer: aktuelleDauer() }).catch(() => {});
+        });
+
+        /* Wird das Mikrofon vom System beendet (z. B. Anruf), Aufnahme sauber abschließen */
+        strom.getAudioTracks()[0].addEventListener("ended", () => {
+            if (rekorder && rekorder.state !== "inactive") aufnahmeFertig();
+        });
+
+        rekorder.start(TEIL_INTERVALL_MS);
+        formatTyp = rekorder.mimeType || format || "audio/webm";
+        letzterStart = performance.now();
+        sichereInfo({ typ: formatTyp, beginn: aufnahmeBeginn, dauer: 0 }).catch(() => {});
+
+        setzeStatus("laeuft", "Aufnahme läuft");
+        el("uhr").textContent = "00:00";
+        el("restzeit").textContent = "";
+        zeige("aufnahme");
+        uhrZeitgeber = setInterval(aktualisiereUhr, 250);
+        await halteBildschirmAn();
+    }
+
+    function aufnahmePausieren(grund) {
+        if (!rekorder || rekorder.state !== "recording") return;
+        rekorder.pause();
+        bisherigeDauer += performance.now() - letzterStart;
+        try { rekorder.requestData(); } catch (_) { /* nicht kritisch */ }
+        setzeStatus("pausiert", grund || "Pausiert");
+    }
+
+    async function aufnahmeFortsetzen() {
+        if (!rekorder || rekorder.state !== "paused") return;
+        const spur = strom && strom.getAudioTracks()[0];
+        if (!spur || spur.readyState === "ended") {
+            /* Mikrofon wurde vom System getrennt: Bisheriges senden */
+            aufnahmeFertig();
+            return;
+        }
+        rekorder.resume();
+        letzterStart = performance.now();
+        setzeStatus("laeuft", "Aufnahme läuft");
+        await halteBildschirmAn();
+    }
+
+    function stoppeRekorder() {
+        return new Promise((ok) => {
+            if (!rekorder || rekorder.state === "inactive") { ok(); return; }
+            rekorder.addEventListener("stop", () => ok(), { once: true });
+            rekorder.stop();
+        });
+    }
+
+    function beendeTechnik() {
+        clearInterval(uhrZeitgeber);
+        uhrZeitgeber = null;
+        if (strom) strom.getTracks().forEach((spur) => spur.stop());
+        strom = null;
+        rekorder = null;
+        gibBildschirmFrei();
+    }
+
+    let fertigLaeuft = false;
+    async function aufnahmeFertig() {
+        if (fertigLaeuft || !rekorder) return;
+        fertigLaeuft = true;
+        try {
+            const dauer = aktuelleDauer();
+            if (rekorder.state === "recording") bisherigeDauer = dauer;
+            await stoppeRekorder();
+            beendeTechnik();
+
+            const blob = new Blob(teile, { type: formatTyp });
+            teile = [];
+            if (blob.size === 0) {
+                zeigeFehler("Die Aufnahme ist leer. Bitte versuche es noch einmal.");
+                await loescheGesicherteAufnahme();
+                zeige("eingabe");
+                return;
+            }
+            offeneAufnahme = { blob, typ: formatTyp, beginn: aufnahmeBeginn, dauer };
+            await sendeOffeneAufnahme();
+        } finally {
+            fertigLaeuft = false;
+        }
+    }
+
+    async function aufnahmeVerwerfen() {
+        await stoppeRekorder();
+        beendeTechnik();
+        teile = [];
+        offeneAufnahme = null;
+        await loescheGesicherteAufnahme();
+        zeigeFehler("");
+        zeige("eingabe");
+    }
+
+    /* App geht in den Hintergrund: Aufnahme pausieren (Browser würde sie sonst still abbrechen) */
+    document.addEventListener("visibilitychange", () => {
+        if (document.visibilityState === "hidden") {
+            aufnahmePausieren("Pausiert, weil die App im Hintergrund war");
+        } else if (rekorder) {
+            halteBildschirmAn();
+        }
+    });
+
+    /* Warnung beim Schließen, solange eine Aufnahme läuft */
+    window.addEventListener("beforeunload", (e) => {
+        if (rekorder) e.preventDefault();
+    });
+
+    /* ============================================================
+       Senden an das Backend (Aufnahme und Datei-Upload)
+       ============================================================ */
+    async function sendeAnBackend(datei) {
+        const nutzer = auth.currentUser;
+        if (!nutzer) {
+            window.location.replace(LOGIN_SEITE);
+            return null;
+        }
+
+        zeige("laeuft");
+        const token = await nutzer.getIdToken();
+        const daten = new FormData();
+        daten.append("audio", datei);
+
+        const antwort = await fetch(`${API_URL}/berichte`, {
+            method: "POST",
+            headers: { Authorization: `Bearer ${token}` },
+            body: daten
+        });
+
+        if (antwort.status === 401) {
+            window.location.replace(LOGIN_SEITE);
+            return null;
+        }
+        if (!antwort.ok) {
+            let grund = "Die Verarbeitung hat nicht geklappt. Bitte versuche es erneut.";
+            try {
+                const fehler = await antwort.json();
+                if (fehler.detail) grund = fehler.detail;
+            } catch (_) { /* Antwort war kein JSON */ }
+            throw new Error(grund);
+        }
+        return antwort.json();
+    }
+
+    function aufnahmeDateiname(aufnahme) {
+        return `aufnahme_${zeitstempel(new Date(aufnahme.beginn))}${endungFuer(aufnahme.typ)}`;
+    }
+
+    async function sendeOffeneAufnahme() {
+        if (!offeneAufnahme) return;
+        zeigeFehler("");
+        const datei = new File([offeneAufnahme.blob], aufnahmeDateiname(offeneAufnahme),
+                               { type: offeneAufnahme.typ });
+        try {
+            const ergebnis = await sendeAnBackend(datei);
+            if (!ergebnis) return;   /* Weiterleitung zur Anmeldung, Aufnahme bleibt gesichert */
+            offeneAufnahme = null;
+            await loescheGesicherteAufnahme();
+            zeigeDownloads(ergebnis.dateien);
+        } catch (fehler) {
+            zeigeNachsenden("Senden hat nicht geklappt",
+                `${fehlertextVon(fehler)} Deine Aufnahme (Länge ${dauerText(offeneAufnahme.dauer)}) ist auf diesem Gerät gesichert.`);
+        }
+    }
+
+    function zeigeNachsenden(titel, text) {
+        el("nachsenden-titel").textContent = titel;
+        el("nachsenden-text").textContent = text;
+        zeige("nachsenden");
+    }
+
+    function aufnahmeAufGeraetSpeichern() {
+        if (!offeneAufnahme) return;
+        const url = URL.createObjectURL(offeneAufnahme.blob);
+        const link = document.createElement("a");
+        link.href = url;
+        link.download = aufnahmeDateiname(offeneAufnahme);
+        document.body.appendChild(link);
+        link.click();
+        link.remove();
+        setTimeout(() => URL.revokeObjectURL(url), 60000);
+    }
+
+    /* Nach Absturz, Neuladen oder Abmeldung: gesicherte Aufnahme wiederfinden */
+    async function pruefeUnterbrocheneAufnahme() {
+        try {
+            const [info, gesicherteTeile] = await Promise.all([ladeInfo(), ladeTeile()]);
+            if (!info || !gesicherteTeile || gesicherteTeile.length === 0) return;
+            const typ = info.typ || "audio/webm";
+            offeneAufnahme = {
+                blob: new Blob(gesicherteTeile, { type: typ }),
+                typ,
+                beginn: info.beginn || Date.now(),
+                dauer: info.dauer || 0
+            };
+            const wann = new Date(offeneAufnahme.beginn).toLocaleString("de-DE",
+                { day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit" });
+            zeigeNachsenden("Nicht gesendete Aufnahme gefunden",
+                `Vom ${wann} Uhr, Länge etwa ${dauerText(offeneAufnahme.dauer)}. Sie wurde noch nicht zu einem Bericht verarbeitet.`);
+        } catch (_) { /* kein Zwischenspeicher verfügbar */ }
+    }
+
+    /* ============================================================
+       Bedienung
+       ============================================================ */
+    let gestartet = false;
+    onAuthStateChanged(auth, (nutzer) => {
+        if (!nutzer) {
+            window.location.replace(LOGIN_SEITE);
+            return;
+        }
+        el("nutzer-email").textContent = nutzer.email;
+        if (!gestartet) {
+            gestartet = true;
+            pruefeUnterbrocheneAufnahme();
+        }
+    });
+
+    el("abmelden").addEventListener("click", async () => {
+        await signOut(auth);
+        window.location.replace(LOGIN_SEITE);
+    });
+
+    el("aufnahme-start").addEventListener("click", aufnahmeStarten);
+    el("aufnahme-fertig").addEventListener("click", aufnahmeFertig);
+    el("aufnahme-pause").addEventListener("click", () => {
+        if (rekorder && rekorder.state === "paused") aufnahmeFortsetzen();
+        else aufnahmePausieren();
+    });
+    zweiStufen(el("aufnahme-verwerfen"), aufnahmeVerwerfen);
+
+    el("nachsenden-senden").addEventListener("click", sendeOffeneAufnahme);
+    el("nachsenden-speichern").addEventListener("click", aufnahmeAufGeraetSpeichern);
+    zweiStufen(el("nachsenden-verwerfen"), aufnahmeVerwerfen);
+
+    el("upload-zeigen").addEventListener("click", () => {
+        const bereich = el("upload-bereich");
+        bereich.hidden = !bereich.hidden;
+        el("upload-zeigen").setAttribute("aria-expanded", String(!bereich.hidden));
+    });
+
+    /* ============================================================
+       Installationshinweis (PWA)
+       ============================================================ */
+    const HINWEIS_SCHLUESSEL = "trainerbericht-installhinweis-aus";
+    let installAnfrage = null;
+
+    function laeuftAlsApp() {
+        return window.matchMedia("(display-mode: standalone)").matches || window.navigator.standalone === true;
+    }
+
+    function hinweisAusgeblendet() {
+        try { return localStorage.getItem(HINWEIS_SCHLUESSEL) === "1"; } catch (_) { return false; }
+    }
+
+    function istIOS() {
+        return /iPhone|iPad|iPod/.test(navigator.userAgent) ||
+               (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+    }
+
+    if (!laeuftAlsApp() && !hinweisAusgeblendet() && istIOS()) {
+        el("installieren-ios").hidden = false;
+        el("installieren").hidden = false;
+    }
+
+    /* Android/Chrome: Browser meldet, dass die App installiert werden kann */
+    window.addEventListener("beforeinstallprompt", (e) => {
+        e.preventDefault();
+        installAnfrage = e;
+        if (laeuftAlsApp() || hinweisAusgeblendet()) return;
+        el("installieren-android").hidden = false;
+        el("installieren-knopf").hidden = false;
+        el("installieren").hidden = false;
+    });
+
+    window.addEventListener("appinstalled", () => {
+        el("installieren").hidden = true;
+        installAnfrage = null;
+    });
+
+    el("installieren-knopf").addEventListener("click", async () => {
+        if (!installAnfrage) return;
+        installAnfrage.prompt();
+        await installAnfrage.userChoice;
+        installAnfrage = null;
+        el("installieren").hidden = true;
+    });
+
+    el("installieren-weg").addEventListener("click", () => {
+        try { localStorage.setItem(HINWEIS_SCHLUESSEL, "1"); } catch (_) { /* egal */ }
+        el("installieren").hidden = true;
+    });
+
+    el("neu").addEventListener("click", () => {
+        aufraeumen();
+        el("upload-formular").reset();
+        zeigeFehler("");
+        zeige("eingabe");
+    });
+
+    el("upload-formular").addEventListener("submit", async (ereignis) => {
+        ereignis.preventDefault();
+        zeigeFehler("");
+
+        const datei = el("aufnahme").files[0];
+        if (!datei) {
+            zeigeFehler("Bitte wähle zuerst eine Aufnahme aus.");
+            return;
+        }
+        if (datei.size > MAX_BYTES) {
+            zeigeFehler("Die Datei ist größer als 25 MB.");
+            return;
+        }
+
+        try {
+            const ergebnis = await sendeAnBackend(datei);
+            if (ergebnis) zeigeDownloads(ergebnis.dateien);
+        } catch (fehler) {
+            zeigeFehler(fehlertextVon(fehler));
+            zeige("eingabe");
+        }
+    });
+</script>
+
+</body>
+</html>
