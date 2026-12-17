@@ -1,0 +1,517 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KynoLogPro – Trainingsberichte für Hundetrainer in 10 statt 60 Minuten</title>
+<meta name="description" content="Sprachnachricht rein, Kundenbericht raus: KynoLogPro macht aus deiner Sprachnachricht nach dem Einzeltraining zwei fertige Word-Dokumente mit deinem Logo. 2 Wochen kostenlos testen.">
+<meta property="og:title" content="KynoLogPro – Sprachnachricht rein, Kundenbericht raus">
+<meta property="og:description" content="Trainingsbericht und Kundenzusammenfassung nach dem Einzeltraining, in 10 statt 60 Minuten, mit deinem Logo.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="img/og-image.jpg">
+<meta name="theme-color" content="#0E3E48">
+<link rel="icon" href="img/favicon.png">
+
+<style>
+/* ---------- Schriften (lokal, ohne Google-Server) ---------- */
+@font-face{font-family:"Fraunces";src:url(fonts/fraunces-latin-600-normal.woff2) format("woff2");font-weight:600;font-display:swap}
+@font-face{font-family:"Manrope";src:url(fonts/manrope-latin-500-normal.woff2) format("woff2");font-weight:500;font-display:swap}
+@font-face{font-family:"Manrope";src:url(fonts/manrope-latin-700-normal.woff2) format("woff2");font-weight:700;font-display:swap}
+@font-face{font-family:"Manrope";src:url(fonts/manrope-latin-800-normal.woff2) format("woff2");font-weight:800;font-display:swap}
+
+:root{
+  --petrol:#0E3E48; --petrol-2:#14525F; --gold:#C9A24A; --gold-dark:#7A5E16;
+  --grau:#4B5559; --grau-hell:#8C979B; --bg:#EEF1F2; --linie:#D5DCDE; --weiss:#fff;
+  --radius:14px; --max:1120px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:"Manrope",system-ui,sans-serif;font-weight:500;color:var(--grau);background:var(--bg);line-height:1.6;font-size:17px;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:"Fraunces",Georgia,serif;font-weight:600;color:var(--petrol);line-height:1.15}
+h1{font-size:clamp(2.2rem,5.2vw,3.6rem);letter-spacing:-.01em}
+h2{font-size:clamp(1.7rem,3.6vw,2.5rem);margin-bottom:.6em}
+h3{font-size:1.25rem;margin-bottom:.4em}
+strong{color:var(--petrol);font-weight:700}
+a{color:inherit}
+img{max-width:100%;display:block}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 22px}
+section{padding:88px 0}
+.eyebrow{font-weight:800;font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;color:var(--gold-dark);margin-bottom:14px;display:block}
+.lead{font-size:1.15rem;max-width:40em}
+
+/* ---------- Buttons ---------- */
+.btn{display:inline-flex;align-items:center;gap:.5em;font-weight:800;font-size:1rem;text-decoration:none;padding:15px 26px;border-radius:999px;transition:transform .15s,box-shadow .15s,background .15s;border:2px solid transparent}
+.btn-gold{background:var(--gold);color:var(--petrol)}
+.btn-gold:hover{transform:translateY(-2px);box-shadow:0 10px 24px rgba(201,162,74,.35)}
+.btn-ghost{border-color:currentColor;color:var(--petrol)}
+.btn-ghost:hover{background:rgba(14,62,72,.06)}
+.on-dark .btn-ghost{color:#fff}
+.on-dark .btn-ghost:hover{background:rgba(255,255,255,.08)}
+
+/* ---------- Pilot-Leiste ---------- */
+.pilotbar{background:var(--gold);color:var(--petrol);text-align:center;font-weight:700;font-size:.92rem;padding:9px 16px}
+.pilotbar a{font-weight:800}
+
+/* ---------- Kopfzeile ---------- */
+header.top{background:var(--petrol);position:sticky;top:0;z-index:20}
+.nav{display:flex;align-items:center;justify-content:space-between;height:68px}
+.wordmark{display:flex;align-items:center;gap:6px;text-decoration:none;font-weight:800;letter-spacing:.12em;color:#fff;font-size:1.05rem}
+.wordmark .pro{border:1.5px solid var(--gold);color:var(--gold);padding:1px 6px 0;font-size:.82em;letter-spacing:.1em}
+.wordmark img{height:34px}
+.nav ul{display:flex;gap:28px;list-style:none}
+.nav ul a{color:#d9e3e5;text-decoration:none;font-weight:700;font-size:.93rem}
+.nav ul a:hover{color:#fff}
+.nav .btn{padding:10px 18px;font-size:.9rem}
+@media(max-width:860px){.nav ul{display:none}}
+
+/* ---------- Hero ---------- */
+.hero{background:var(--petrol);color:#cfdcdf;padding:72px 0 96px;overflow:hidden}
+.hero h1{color:#fff;margin-bottom:22px}
+.hero h1 em{font-style:normal;color:var(--gold)}
+.hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:56px;align-items:center}
+.hero .lead{color:#cfdcdf;margin-bottom:30px}
+.hero .lead strong{color:#fff}
+.on-dark .eyebrow{color:var(--gold)}
+.ctas{display:flex;flex-wrap:wrap;gap:14px}
+.hero-note{margin-top:18px;font-size:.9rem;color:#9fb5ba}
+@media(max-width:860px){.hero-grid{grid-template-columns:1fr}.phone{margin:0 auto}}
+
+/* Handy-Mockup */
+.phone{width:280px;background:#0a2f37;border-radius:42px;padding:12px;box-shadow:0 30px 60px rgba(0,0,0,.35),inset 0 0 0 2px #1d5662;position:relative}
+.screen{background:var(--bg);border-radius:32px;padding:26px 20px 30px;text-align:center;min-height:470px;display:flex;flex-direction:column}
+.screen .appbar{display:flex;justify-content:center;gap:5px;font-weight:800;letter-spacing:.12em;color:var(--petrol);font-size:.8rem}
+.screen .appbar .pro{border:1.3px solid var(--gold);color:var(--gold-dark);padding:0 4px;font-size:.85em}
+.screen .meta{margin:30px 0 4px;font-size:.78rem;color:var(--grau-hell)}
+.screen .timer{font-family:"Fraunces",serif;font-size:2.6rem;color:var(--petrol)}
+.wave{display:flex;align-items:center;justify-content:center;gap:4px;height:56px;margin:12px 0 22px}
+.wave i{display:block;width:5px;border-radius:3px;background:var(--gold);animation:w 1.1s ease-in-out infinite}
+.wave i:nth-child(odd){background:var(--petrol)}
+@keyframes w{0%,100%{height:10px}50%{height:46px}}
+.rec{width:78px;height:78px;border-radius:50%;margin:0 auto;background:#fff;border:3px solid var(--linie);display:grid;place-items:center}
+.rec span{width:30px;height:30px;border-radius:7px;background:#c0392b}
+.screen .hint{margin-top:auto;font-size:.82rem;color:var(--grau)}
+.chip{position:absolute;background:#fff;color:var(--petrol);font-weight:800;font-size:.82rem;padding:10px 14px;border-radius:12px;box-shadow:0 12px 30px rgba(0,0,0,.25);display:flex;gap:8px;align-items:center;white-space:nowrap}
+.chip.c1{right:-40px;top:-16px}.chip.c2{left:-54px;bottom:96px}
+.chip b{color:var(--gold-dark)}
+@media(max-width:420px){.chip.c1{right:-8px}.chip.c2{left:-8px}}
+@media(prefers-reduced-motion:reduce){.wave i{animation:none;height:26px}}
+
+/* ---------- Problem ---------- */
+.problem{background:#fff}
+.problem-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:56px;align-items:center}
+.clock{font-family:"Fraunces",serif;font-size:clamp(4rem,11vw,7.5rem);color:var(--petrol);line-height:1}
+.clock small{display:block;line-height:1.4;font-family:"Manrope";font-size:1rem;color:var(--grau-hell);font-weight:700;margin-top:10px;letter-spacing:.02em}
+.problem p+p{margin-top:1em}
+@media(max-width:860px){.problem-grid{grid-template-columns:1fr;gap:28px}}
+
+/* ---------- Schritte ---------- */
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:40px;counter-reset:s}
+.step{background:#fff;border:1px solid var(--linie);border-radius:var(--radius);padding:30px 26px;position:relative}
+.step .num{font-family:"Fraunces",serif;font-size:2.4rem;color:var(--gold);line-height:1;margin-bottom:14px}
+.step .time{display:inline-block;margin-top:14px;font-weight:800;font-size:.8rem;color:var(--petrol);background:var(--bg);padding:4px 10px;border-radius:999px}
+@media(max-width:860px){.steps{grid-template-columns:1fr}}
+.compare{margin-top:44px;display:flex;align-items:center;gap:26px;flex-wrap:wrap;background:var(--petrol);color:#cfdcdf;border-radius:var(--radius);padding:28px 32px}
+.compare .big{font-family:"Fraunces",serif;font-size:3rem;color:#fff;line-height:1}
+.compare .big s{color:#7f9ea5;text-decoration-thickness:3px}
+.compare .big span{color:var(--gold)}
+.compare p{flex:1;min-width:240px}
+.compare strong{color:#fff}
+
+/* ---------- Dokumente ---------- */
+.docs{background:#fff}
+.doc-grid{display:grid;grid-template-columns:1fr 1fr;gap:34px;margin-top:40px}
+.doc{background:var(--bg);border-radius:var(--radius);padding:30px}
+.doc .tag{font-weight:800;font-size:.75rem;letter-spacing:.12em;text-transform:uppercase;color:var(--gold-dark)}
+.paper{background:#fff;border-radius:6px;box-shadow:0 14px 34px rgba(14,62,72,.12);padding:22px 22px 26px;margin:18px 0 20px;font-size:.78rem}
+.paper .ph{display:flex;justify-content:space-between;align-items:center;border-bottom:2px solid var(--petrol);padding-bottom:8px;margin-bottom:12px}
+.paper .ph b{font-family:"Fraunces",serif;color:var(--petrol);font-size:1rem;font-weight:600}
+.paper .logo{width:34px;height:34px;border-radius:50%;background:var(--bg);border:1px dashed var(--grau-hell);display:grid;place-items:center;font-size:.55rem;color:var(--grau-hell);font-weight:800}
+.paper .kv{display:grid;grid-template-columns:auto 1fr;gap:2px 10px;color:var(--grau-hell);margin-bottom:12px}
+.paper .kv span:nth-child(even){color:var(--grau)}
+.paper h4{font-family:"Manrope";font-weight:800;color:var(--petrol);font-size:.78rem;margin:10px 0 5px}
+.line{height:6px;border-radius:3px;background:var(--linie);margin:5px 0}
+.mark{background:linear-gradient(transparent 0,transparent 0),rgba(201,162,74,.45)}
+.doc ul{list-style:none;display:grid;gap:7px}
+.doc li{padding-left:24px;position:relative}
+.doc li::before{content:"";position:absolute;left:2px;top:.62em;width:9px;height:9px;border-radius:2px;background:var(--gold)}
+@media(max-width:860px){.doc-grid{grid-template-columns:1fr}}
+
+/* ---------- Vorteile ---------- */
+.feat-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:40px}
+.feat{background:#fff;border:1px solid var(--linie);border-radius:var(--radius);padding:26px}
+.feat svg{width:30px;height:30px;stroke:var(--gold-dark);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;margin-bottom:12px}
+@media(max-width:860px){.feat-grid{grid-template-columns:1fr}}
+.not{margin-top:30px;border-left:4px solid var(--gold);background:#fff;border-radius:0 var(--radius) var(--radius) 0;padding:22px 26px}
+.not h3{font-size:1.1rem}
+
+/* ---------- Über mich ---------- */
+.about{background:var(--petrol);color:#cfdcdf}
+.about h2{color:#fff}
+.about strong{color:#fff}
+.about-grid{display:grid;grid-template-columns:.8fr 1.2fr;gap:56px;align-items:center}
+.about .photo{border-radius:var(--radius);overflow:hidden;aspect-ratio:4/5;background:#14525F;box-shadow:0 26px 50px rgba(0,0,0,.3);position:relative}
+.about .photo img{width:100%;height:100%;object-fit:cover}
+.about .photo figcaption{position:absolute;left:0;right:0;bottom:0;padding:18px 20px;background:linear-gradient(transparent,rgba(10,47,55,.85));color:#fff;font-weight:800}
+.about .photo figcaption span{display:block;font-weight:500;font-size:.88rem;color:#cfdcdf}
+.about p+p{margin-top:1em}
+.about .sign{font-family:"Fraunces",serif;color:var(--gold);font-size:1.3rem;margin-top:22px}
+@media(max-width:860px){.about-grid{grid-template-columns:1fr;gap:32px}.about .photo{max-width:380px}}
+
+/* ---------- Preise ---------- */
+.price-grid{display:grid;grid-template-columns:1fr 1fr;gap:26px;margin-top:40px;align-items:stretch}
+.card{background:#fff;border:1px solid var(--linie);border-radius:var(--radius);padding:34px;display:flex;flex-direction:column}
+.card.pilot{background:var(--petrol);color:#cfdcdf;border:none;position:relative}
+.card.pilot h3{color:#fff}
+.card.pilot strong{color:#fff}
+.badge{position:absolute;top:-13px;left:30px;background:var(--gold);color:var(--petrol);font-weight:800;font-size:.75rem;letter-spacing:.08em;text-transform:uppercase;padding:5px 12px;border-radius:999px}
+.amount{font-family:"Fraunces",serif;font-size:2.8rem;color:var(--petrol);line-height:1;margin:14px 0 4px}
+.card.pilot .amount{color:var(--gold)}
+.amount small{font-family:"Manrope";font-size:1rem;color:var(--grau-hell);font-weight:700}
+.card ul{list-style:none;margin:20px 0 28px;display:grid;gap:9px}
+.card li{padding-left:28px;position:relative}
+.card li::before{content:"✓";position:absolute;left:0;color:var(--gold);font-weight:800}
+.card .btn{margin-top:auto;align-self:flex-start}
+.card .fine{font-size:.86rem;color:var(--grau-hell);margin-top:14px}
+.card.pilot .fine{color:#9fb5ba}
+@media(max-width:860px){.price-grid{grid-template-columns:1fr}}
+
+/* ---------- FAQ ---------- */
+.faq{background:#fff}
+.faq-list{max-width:820px;margin-top:30px}
+details{border-bottom:1px solid var(--linie)}
+summary{cursor:pointer;list-style:none;padding:22px 40px 22px 0;font-weight:800;color:var(--petrol);font-size:1.05rem;position:relative}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";position:absolute;right:6px;top:16px;font-family:"Fraunces",serif;font-size:1.7rem;color:var(--gold-dark);transition:transform .2s}
+details[open] summary::after{transform:rotate(45deg)}
+details p{padding:0 40px 22px 0}
+
+/* ---------- Abschluss ---------- */
+.final{background:var(--petrol);text-align:center;color:#cfdcdf}
+.final h2{color:#fff}
+.final .lead{margin:0 auto 30px}
+.final .ctas{justify-content:center}
+
+footer{background:#0a2f37;color:#8fa9ae;font-size:.88rem;padding:34px 0}
+footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+footer a{color:#cfdcdf;text-decoration:none;margin-left:20px}
+footer a:first-child{margin-left:0}
+footer a:hover{color:#fff}
+</style>
+</head>
+<body>
+
+<!-- Pilot-Leiste: Zahl aktuell halten, Leiste löschen, wenn die Pilotphase voll ist -->
+<div class="pilotbar">Pilotphase: noch 3 von 5 Plätzen frei, 2 Monate kostenlos. <a href="#preise">Mehr erfahren</a></div>
+
+<header class="top">
+  <div class="wrap nav">
+    <!-- Logo: Text-Schriftzug, alternativ <img src="img/kynologpro-logo.svg" alt="KynoLogPro"> einsetzen -->
+    <a class="wordmark" href="#" aria-label="KynoLogPro Startseite">KYNOLOG<span class="pro">PRO</span></a>
+    <ul>
+      <li><a href="#so-gehts">So geht's</a></li>
+      <li><a href="#dokumente">Dokumente</a></li>
+      <li><a href="#ueber-mich">Über mich</a></li>
+      <li><a href="#preise">Preise</a></li>
+      <li><a href="#faq">FAQ</a></li>
+    </ul>
+    <a class="btn btn-gold" href="#kontakt">Kostenlos testen</a>
+  </div>
+</header>
+
+<main>
+
+<!-- ================= HERO ================= -->
+<section class="hero on-dark">
+  <div class="wrap hero-grid">
+    <div>
+      <span class="eyebrow">Für Einzeltrainings &amp; Verhaltensberatung</span>
+      <h1>Sprachnachricht rein,<br><em>Kundenbericht raus.</em></h1>
+      <p class="lead">Nach dem Einzeltraining sprichst du ein paar Minuten ins Handy. KynoLogPro macht daraus <strong>zwei fertige Word-Dokumente mit deinem Logo</strong>: einen Trainingsbericht für dich und eine Zusammenfassung für deine Kunden. In etwa <strong>10 statt 60 Minuten</strong>.</p>
+      <div class="ctas">
+        <a class="btn btn-gold" href="#kontakt">2 Wochen kostenlos testen</a>
+        <a class="btn btn-ghost" href="#so-gehts">So funktioniert's</a>
+      </div>
+      <p class="hero-note">Läuft im Browser auf iPhone und Android. Kein App Store, kein Tippen.</p>
+    </div>
+
+    <div class="phone" aria-hidden="true">
+      <div class="screen">
+        <div class="appbar">KYNOLOG<span class="pro">PRO</span></div>
+        <div class="meta">Aufnahme läuft</div>
+        <div class="timer">04:12</div>
+        <div class="wave"><i style="animation-delay:-.1s"></i><i style="animation-delay:-.5s"></i><i style="animation-delay:-.2s"></i><i style="animation-delay:-.8s"></i><i style="animation-delay:-.3s"></i><i style="animation-delay:-.6s"></i><i style="animation-delay:-.15s"></i><i style="animation-delay:-.9s"></i><i style="animation-delay:-.4s"></i><i style="animation-delay:-.7s"></i><i style="animation-delay:-.25s"></i></div>
+        <div class="rec"><span></span></div>
+        <p class="hint">Direkt nach dem Termin,<br>zum Beispiel im Auto</p>
+      </div>
+      <div class="chip c1">⏱ fertig in <b>~25 Sek.</b></div>
+      <div class="chip c2">📄 2 Word-Dokumente</div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= PROBLEM ================= -->
+<section class="problem">
+  <div class="wrap problem-grid">
+    <div class="clock">22:00<small>und der Bericht vom Nachmittag ist noch nicht geschrieben</small></div>
+    <div>
+      <span class="eyebrow">Kennst du das?</span>
+      <h2>Diese Stunde bezahlt dir niemand.</h2>
+      <p>Deine Kunden gehen nach dem Training mit einem Kopf voller Infos nach Hause und vergessen die Hälfte. Ein schriftlicher Bericht hilft ihnen, aber er kostet dich meistens den Abend.</p>
+      <p>Eine Sprachnachricht ist schnell gemacht. Aber wer hört sie sich zwei Wochen später noch einmal an, um die Hausaufgaben nachzulesen? Ein schriftlicher Bericht bleibt, ist übersichtlich und zeigt deinen Kunden, wie viele Gedanken du dir machst.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ================= SO GEHT'S ================= -->
+<section id="so-gehts">
+  <div class="wrap">
+    <span class="eyebrow">So funktioniert's</span>
+    <h2>Drei Schritte, direkt nach dem Termin</h2>
+    <div class="steps">
+      <div class="step">
+        <div class="num">1</div>
+        <h3>Aufnehmen</h3>
+        <p>Öffne KynoLogPro auf dem Handy und sprich frei, was im Training passiert ist. Datum, Hund, Halter und Trainingsart sagst du am Anfang einfach mit.</p>
+        <span class="time">ein paar Minuten</span>
+      </div>
+      <div class="step">
+        <div class="num">2</div>
+        <h3>Kurz warten</h3>
+        <p>KynoLogPro schreibt deine Aufnahme ab und ordnet alles in die Abschnitte deiner Vorlagen ein.</p>
+        <span class="time">ca. 25 Sekunden</span>
+      </div>
+      <div class="step">
+        <div class="num">3</div>
+        <h3>Prüfen und verschicken</h3>
+        <p>Du lädst zwei Word-Dokumente herunter, liest sie durch, passt bei Bedarf etwas an und schickst die Zusammenfassung wie gewohnt an deine Kunden.</p>
+        <span class="time">ein paar Minuten</span>
+      </div>
+    </div>
+
+    <div class="compare">
+      <div class="big"><s>60</s> → <span>10</span></div>
+      <p><strong>Minuten pro Bericht.</strong> So lange habe ich vorher für einen Bericht nach dem Einzeltraining gebraucht, und so lange brauche ich heute mit KynoLogPro.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ================= DOKUMENTE ================= -->
+<section class="docs" id="dokumente">
+  <div class="wrap">
+    <span class="eyebrow">Das bekommst du</span>
+    <h2>Zwei Dokumente, beide in deinem Design</h2>
+    <p class="lead">Mit deinem Logo, deiner Ansprache (du oder Sie) und deiner Tonalität. Als Word-Datei, damit du jederzeit noch etwas ändern kannst.</p>
+
+    <div class="doc-grid">
+      <div class="doc">
+        <span class="tag">Für dich</span>
+        <h3>Trainingsbericht</h3>
+        <div class="paper" aria-hidden="true">
+          <div class="ph"><b>Trainingsbericht</b><div class="logo">LOGO</div></div>
+          <div class="kv"><span>Datum</span><span>12.03.</span><span>Hund</span><span>Luna</span><span>Training</span><span>Einzeltraining</span></div>
+          <h4>Beobachtungen im Training</h4><div class="line" style="width:94%"></div><div class="line" style="width:80%"></div>
+          <h4>Fortschritte und Einschätzung</h4><div class="line" style="width:88%"></div><div class="line" style="width:62%"></div>
+        </div>
+        <ul>
+          <li>Ausgangssituation</li>
+          <li>Beobachtungen im Training</li>
+          <li>Rückfragen und Erläuterungen</li>
+          <li>Übungen</li>
+          <li>Fortschritte und Einschätzung</li>
+          <li>Hausaufgaben bis zum nächsten Termin</li>
+        </ul>
+      </div>
+
+      <div class="doc">
+        <span class="tag">Für deine Kunden</span>
+        <h3>Zusammenfassung</h3>
+        <div class="paper" aria-hidden="true">
+          <div class="ph"><b>Deine Zusammenfassung</b><div class="logo">LOGO</div></div>
+          <div class="kv"><span>Datum</span><span>12.03.</span><span>Hund</span><span>Luna</span></div>
+          <h4>Übungen</h4><div class="line mark" style="width:90%"></div><div class="line" style="width:74%"></div>
+          <h4>Hausaufgaben</h4><div class="line mark" style="width:84%"></div><div class="line" style="width:58%"></div>
+        </div>
+        <ul>
+          <li>Rückfragen und Erläuterungen</li>
+          <li>Übungen</li>
+          <li>Hausaufgaben bis zum nächsten Termin</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= VORTEILE ================= -->
+<section>
+  <div class="wrap">
+    <span class="eyebrow">Warum KynoLogPro</span>
+    <h2>Gemacht für den Alltag nach dem Einzeltraining</h2>
+    <div class="feat-grid">
+      <div class="feat">
+        <svg viewBox="0 0 24 24"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/></svg>
+        <h3>Läuft auf deinem Handy</h3>
+        <p>Als installierbare Web-App auf iPhone und Android. Du legst sie auf den Startbildschirm, ganz ohne App Store.</p>
+      </div>
+      <div class="feat">
+        <svg viewBox="0 0 24 24"><path d="M12 3a3 3 0 0 0-3 3v6a3 3 0 0 0 6 0V6a3 3 0 0 0-3-3z"/><path d="M19 11a7 7 0 0 1-14 0M12 18v3"/></svg>
+        <h3>Sprechen statt tippen</h3>
+        <p>Du erzählst einfach, wie das Training lief. Die Struktur übernimmt KynoLogPro.</p>
+      </div>
+      <div class="feat">
+        <svg viewBox="0 0 24 24"><path d="M4 4h16v16H4z"/><path d="M8 9h8M8 13h8M8 17h5"/></svg>
+        <h3>Deine Vorlagen</h3>
+        <p>Ich richte deine Vorlagen mit deinem Logo, deiner Ansprache und deiner Tonalität ein. Deine Kunden sehen deine Hundeschule.</p>
+      </div>
+      <div class="feat">
+        <svg viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg>
+        <h3>Jederzeit änderbar</h3>
+        <p>Du bekommst Word-Dateien, keine starren PDFs. Du kannst also noch etwas ergänzen oder umformulieren.</p>
+      </div>
+      <div class="feat">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+        <h3>Mehr Zeit für dich</h3>
+        <p>Etwa 10 statt 60 Minuten pro Bericht. Dein Feierabend bleibt dein Feierabend.</p>
+      </div>
+      <div class="feat">
+        <svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>
+        <h3>Deine Methode</h3>
+        <p>KynoLogPro gibt keine Trainingsmethode vor. Es schreibt auf, was du sagst.</p>
+      </div>
+    </div>
+
+    <div class="not">
+      <h3>Was KynoLogPro bewusst nicht macht</h3>
+      <p>Es gibt keine Hundeakte mit Verlauf und keinen Versand aus der App. Du lädst deine Dokumente herunter und schickst sie selbst an deine Kunden, so wie du es gewohnt bist.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ================= ÜBER MICH ================= -->
+<section class="about on-dark" id="ueber-mich">
+  <div class="wrap about-grid">
+    <figure class="photo">
+      <!-- Foto: IMG_9932.jpg (mit Dobby vor der Betonwand) als img/rebecca-dobby.jpg ablegen -->
+      <img src="img/rebecca-dobby.jpg" alt="Rebecca Riebesell mit ihrem Hund Dobby" loading="lazy">
+      <figcaption>Rebecca Riebesell<span>mit Dobby</span></figcaption>
+    </figure>
+    <div>
+      <span class="eyebrow">Wer dahintersteckt</span>
+      <h2>Hi, ich bin Rebecca.</h2>
+      <p><strong>Hundetrainerin und Programmiererin.</strong> Meine Hundeschule hat ihren Schwerpunkt im Einzeltraining, und hauptberuflich arbeite ich als Programmiererin.</p>
+      <p>Nach jedem Einzeltraining habe ich rund eine Stunde für den Bericht an meine Kunden gebraucht, meistens abends. Weil ich beide Seiten kenne, das Training und die Technik, habe ich mir KynoLogPro gebaut. Heute spreche ich nach dem Termin ein paar Minuten ins Handy und habe zwei fertige Dokumente.</p>
+      <p>Jetzt möchte ich, dass auch meine Kolleginnen und Kollegen ihre Abende zurückbekommen.</p>
+      <p class="sign">Rebecca</p>
+    </div>
+  </div>
+</section>
+
+<!-- ================= PREISE ================= -->
+<section id="preise">
+  <div class="wrap">
+    <span class="eyebrow">Preise</span>
+    <h2>Erst testen, dann entscheiden</h2>
+    <div class="price-grid">
+      <div class="card">
+        <h3>KynoLogPro</h3>
+        <div class="amount">19,99 € <small>/ Monat</small></div>
+        <p>plus einmalig 99 € für die Einrichtung</p>
+        <ul>
+          <li>2 Wochen kostenlos testen</li>
+          <li>Eigene Vorlagen mit deinem Logo, deiner Ansprache und Tonalität</li>
+          <li>Persönliche Einweisung</li>
+          <li>Trainingsbericht und Kundenzusammenfassung als Word-Datei</li>
+          <li>iPhone und Android, ohne App Store</li>
+        </ul>
+        <a class="btn btn-ghost" href="#kontakt">2 Wochen kostenlos testen</a>
+      </div>
+
+      <div class="card pilot">
+        <span class="badge">Pilotphase · 3 von 5 Plätzen frei</span>
+        <h3>Pilotplatz</h3>
+        <div class="amount">0 € <small>für 2 Monate</small></div>
+        <p>danach <strong>keine Einrichtungsgebühr</strong>, falls du weitermachst</p>
+        <ul>
+          <li>Alles aus dem Standardangebot</li>
+          <li>Weitermachen ist kein Muss</li>
+          <li><strong>Was ich mir wünsche:</strong> dass du KynoLogPro bei deinen Einzelterminen wirklich nutzt</li>
+          <li>Ein kurzes Feedback-Gespräch nach etwa 4 Wochen</li>
+          <li>Wenn es dir hilft: ein paar ehrliche Sätze, die ich mit deinem Namen verwenden darf (freiwillig)</li>
+        </ul>
+        <a class="btn btn-gold" href="#kontakt">Pilotplatz anfragen</a>
+        <p class="fine">Passt gut, wenn du viele Einzeltrainings oder Verhaltensberatungen hast.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= FAQ ================= -->
+<section class="faq" id="faq">
+  <div class="wrap">
+    <span class="eyebrow">Häufige Fragen</span>
+    <h2>Gut zu wissen</h2>
+    <div class="faq-list">
+      <details>
+        <summary>Was genau macht KynoLogPro?</summary>
+        <p>Du sprichst nach dem Einzeltraining ein, was passiert ist. KynoLogPro macht daraus zwei Word-Dokumente: einen internen Trainingsbericht für dich und eine Zusammenfassung mit Übungen und Hausaufgaben für deine Kunden, beide mit deinem Logo.</p>
+      </details>
+      <details>
+        <summary>Wie lange dauert das?</summary>
+        <p>Die Verarbeitung dauert etwa 25 Sekunden. Mit Aufnahme und Durchlesen brauche ich insgesamt etwa 10 Minuten pro Bericht, vorher war es rund eine Stunde.</p>
+      </details>
+      <details>
+        <summary>Muss ich etwas installieren oder tippen?</summary>
+        <p>Nein. KynoLogPro läuft im Browser auf iPhone und Android. Du kannst es wie eine App auf deinen Startbildschirm legen, ganz ohne App Store. Getippt wird nichts: Du sprichst, auch die Kopfdaten wie Datum, Hund und Halter.</p>
+      </details>
+      <details>
+        <summary>Kann ich den Bericht noch ändern?</summary>
+        <p>Ja. Du bekommst Word-Dateien, die du vor dem Verschicken beliebig anpassen kannst.</p>
+      </details>
+      <details>
+        <summary>Sieht der Bericht nach meiner Hundeschule aus?</summary>
+        <p>Ja. Bei der Einrichtung bekommst du eigene Vorlagen mit deinem Logo. Außerdem richte ich ein, ob du deine Kunden duzt oder siezt und wie du klingst, eher locker oder eher sachlich.</p>
+      </details>
+      <details>
+        <summary>Was muss ich selbst tun, und was übernimmst du?</summary>
+        <p>Du schickst mir dein Logo und ein paar Angaben zu deiner Ansprache und Tonalität. Ich richte deine Vorlagen ein und zeige dir die App in einer kurzen Einweisung. Danach nimmst du nach dem Termin auf, prüfst die Dokumente und verschickst sie selbst.</p>
+      </details>
+      <details>
+        <summary>Gibt die App eine Trainingsmethode vor?</summary>
+        <p>Nein. KynoLogPro schreibt auf, was du sagst. Deine Methode, deine Einschätzung, deine Worte.</p>
+      </details>
+      <details>
+        <summary>Was passiert mit den Daten meiner Kunden?</summary>
+        <p>In deinen Aufnahmen sprichst du über deine Kunden und ihre Hunde. Deshalb bekommst du vor dem Start eine Datenschutzinformation und einen Auftragsverarbeitungsvertrag (AVV). Erst wenn der AVV unterschrieben ist, schalte ich deinen Zugang frei. KynoLogPro speichert keine Hundeakte und verschickt nichts an deine Kunden.</p>
+      </details>
+      <details>
+        <summary>Was kostet KynoLogPro?</summary>
+        <p>Du testest zuerst 2 Wochen kostenlos. Danach kostet KynoLogPro einmalig 99 € für die Einrichtung (deine Vorlagen und die Einweisung) und 19,99 € im Monat.</p>
+      </details>
+    </div>
+  </div>
+</section>
+
+<!-- ================= ABSCHLUSS / KONTAKT ================= -->
+<section class="final on-dark" id="kontakt">
+  <div class="wrap">
+    <span class="eyebrow">Ausprobieren</span>
+    <h2>Hol dir deine Abende zurück.</h2>
+    <p class="lead">Schreib mir eine kurze Nachricht mit dem Stichwort „Test“ oder „Pilot“. Ich melde mich persönlich bei dir.</p>
+    <div class="ctas">
+      <!-- E-Mail-Adresse und Instagram-Link anpassen -->
+      <a class="btn btn-gold" href="mailto:DEINE-EMAIL@BEISPIEL.DE?subject=KynoLogPro%20testen">Per E-Mail schreiben</a>
+      <a class="btn btn-ghost" href="https://ig.me/m/kynologpro" target="_blank" rel="noopener">Instagram-Nachricht</a>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 KynoLogPro · Rebecca Riebesell</span>
+    <nav><a href="impressum.html">Impressum</a><a href="datenschutz.html">Datenschutz</a></nav>
+  </div>
+</footer>
+
+</body>
+</html>
